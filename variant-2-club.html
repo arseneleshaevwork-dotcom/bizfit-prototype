@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БизФит — Вариант 2: Закрытый клуб (Executive Dark)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared-base.css">
+  <style>
+    :root {
+      --bg: #101215;
+      --surface: #16191E;
+      --surface-subtle: #1B1F26;
+      --surface-hover: #21262E;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F2F3F5;
+      --text-secondary: #A2A8B4;
+      --text-muted: #6E7583;
+      --accent: #C89B54;
+      --accent-text: #DDB572;
+      --accent-soft: rgba(200, 155, 84, 0.10);
+      --btn-primary-bg: #F2F3F5;
+      --btn-primary-fg: #101215;
+      --bar-track: rgba(255, 255, 255, 0.09);
+      --sem-good: #4ADE80;
+      --sem-warn: #EAB308;
+      --sem-crit: #F87171;
+      --pass-bg: #1B1F26;
+      --pass-fg: #F2F3F5;
+      --qr-frame-bg: #F2F3F5;
+      --toast-bg: #F2F3F5;
+      --toast-fg: #101215;
+      --radius-control: 8px;
+      --radius-card: 12px;
+      --radius-panel: 16px;
+      --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(16, 18, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .top-link:hover { background: var(--surface-hover); color: var(--text); }
+    .top-link.is-active {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .role-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px;
+      border-radius: 8px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .role-btn.is-active {
+      background: var(--surface-hover);
+      color: var(--accent-text);
+    }
+
+    .back-link {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 28px 56px;
+    }
+
+    .club-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 24px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .club-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .accent-tag {
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .topbar-inner { padding: 0 16px; }
+      .container { padding: 20px 16px 40px; }
+      .top-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="shared-data.js"></script>
+  <script src="shared-views.js"></script>
+  <script>
+    window.createBizFitApp({
+      radarOpts: { accent: "#C89B54", gridColor: "rgba(255,255,255,0.10)", labelColor: "#A2A8B4", fillOpacity: 0.18 },
+      qrFg: "#101215",
+      qrBg: "#F2F3F5",
+      renderShell(state, content, icons, plan, avg) {
+        const nav = [
+          { id: "dashboard", label: "Обзор", icon: icons.dashboard },
+          { id: "goal", label: "Трек цели", icon: icons.target },
+          { id: "diagnostic", label: "Бизнес-InBody", icon: icons.diagnostic },
+          { id: "directions", label: "7 направлений", icon: icons.directions },
+          { id: "requests", label: "Заявки", icon: icons.requests },
+          { id: "coworking", label: "Коворкинг", icon: icons.coworking },
+          { id: "assistant", label: "Ассистент", icon: icons.assistant },
+          { id: "billing", label: "Подписка", icon: icons.billing }
+        ];
+
+        return `
+          <header class="topbar">
+            <div class="topbar-inner">
+              <div class="brand">
+                <span class="brand-dot"></span>
+                <span>БизФит</span>
+              </div>
+
+              <nav class="top-nav">
+                ${state.mode === "client"
+                  ? nav.map(item => `
+                    <button class="top-link ${state.page === item.id ? "is-active" : ""}" data-nav="${item.id}">
+                      ${item.icon}<span>${item.label}</span>
+                    </button>
+                  `).join("")
+                  : `<button class="top-link is-active" data-switch-mode="admin">${icons.admin}<span>Панель управления</span></button>`
+                }
+              </nav>
+
+              <div class="top-right">
+                <div class="role-toggle">
+                  <button class="role-btn ${state.mode === "client" ? "is-active" : ""}" data-switch-mode="client">Резидент</button>
+                  <button class="role-btn ${state.mode === "admin" ? "is-active" : ""}" data-switch-mode="admin">Руководитель</button>
+                </div>
+                <a class="back-link" href="index.html">Все 3</a>
+              </div>
+            </div>
+          </header>
+
+          <main class="container">
+            ${state.mode === "client" ? `
+              <div class="club-strip">
+                <div class="club-strip-left">
+                  <span class="accent-tag">Резидент · Тариф «${plan.name}»</span>
+                  <span class="bf-muted">${state.data.company.name}</span>
+                  <span class="bf-muted">Индекс: <strong class="mono" style="color:var(--text)">${avg}/100</strong></span>
+                </div>
+                <div class="club-strip-left">
+                  <span class="bf-muted">Куратор: ${state.data.company.curator}</span>
+                  <button class="bf-link-btn" data-nav="coworking">Открыть QR-пропуск</button>
+                </div>
+              </div>
+            ` : ""}
+            ${content}
+          </main>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

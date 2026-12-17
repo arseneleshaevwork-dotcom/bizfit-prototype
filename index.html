@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БизФит — сравнение 3 вариантов прототипа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F6F6F3;
+      color: #141518;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    .head {
+      max-width: 700px;
+      margin-bottom: 36px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #565A62;
+      margin-bottom: 12px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: #0F5C4A;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .lead {
+      margin: 0;
+      font-size: 15px;
+      color: #565A62;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 21, 24, 0.09);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview {
+      height: 124px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(20, 21, 24, 0.08);
+    }
+    .preview-1 { background: #FAF9F6; }
+    .preview-2 { background: #13161B; color: #F2F3F5; border-color: rgba(255,255,255,0.08); }
+    .preview-3 { background: #F3F4F6; }
+    .pv-row { display: flex; gap: 8px; align-items: center; }
+    .pv-dot { width: 10px; height: 10px; border-radius: 3px; }
+    .pv-bar { height: 8px; border-radius: 4px; flex: 1; background: rgba(20, 21, 24, 0.08); }
+    .preview-2 .pv-bar { background: rgba(255, 255, 255, 0.10); }
+    .pv-cols { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+    .pv-box { height: 48px; border-radius: 6px; background: #FFFFFF; border: 1px solid rgba(20,21,24,0.07); }
+    .preview-2 .pv-box { background: #1B1F26; border-color: rgba(255,255,255,0.08); }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .card p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #565A62;
+    }
+    .points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #3F434B;
+      flex: 1;
+    }
+    .points li::before {
+      content: "— ";
+      color: #848891;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: opacity 140ms ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-1 { background: #0F5C4A; color: #FFFFFF; }
+    .btn-2 { background: #141518; color: #FFFFFF; }
+    .btn-3 { background: #1D4ED8; color: #FFFFFF; }
+    .note {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 21, 24, 0.09);
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 13.5px;
+      color: #565A62;
+    }
+    .note strong { color: #141518; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="brand"><span class="brand-dot"></span>БизФит · Прототипы MVP для встречи</div>
+      <h1>Три варианта интерфейса экосистемы</h1>
+      <p class="lead">Во всех трёх вариантах работает один и тот же полный функционал: трек достижения цели с пошаговым маршрутом по отделам, диагностика «Бизнес-InBody» с живым пересчётом, 7 направлений МФЦ, запись на слоты, заявки и КП, коворкинг с QR-пропуском, подписка 3/5/7 тыс. ₽, ассистент и переключение в Панель руководителя БизФит.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="preview preview-1">
+          <div class="pv-row">
+            <span class="pv-dot" style="background:#0F5C4A"></span>
+            <span class="pv-bar" style="max-width:90px"></span>
+          </div>
+          <div class="pv-cols">
+            <div class="pv-box"></div>
+            <div class="pv-box"></div>
+          </div>
+        </div>
+        <h2>Вариант 1. Деловой минимализм</h2>
+        <p>Светлый операционный кабинет с левым меню и спокойным хвойным акцентом — в духе современных бизнес-банков.</p>
+        <ul class="points">
+          <li>Максимально понятный для любого предпринимателя</li>
+          <li>Привычная левая навигация и строгие таблицы</li>
+          <li>Быстрый переключатель «Клиент / Руководитель»</li>
+        </ul>
+        <a class="btn btn-1" href="variant-1-swiss.html">Открыть Вариант 1</a>
+      </article>
+
+      <article class="card">
+        <div class="preview preview-2">
+          <div class="pv-row">
+            <span class="pv-dot" style="background:#C89B54"></span>
+            <span class="pv-bar" style="max-width:110px"></span>
+          </div>
+          <div class="pv-cols">
+            <div class="pv-box"></div>
+            <div class="pv-box"></div>
+          </div>
+        </div>
+        <h2>Вариант 2. Закрытый клуб</h2>
+        <p>Тёмный графитовый интерфейс с тёплой латунью и верхней навигацией — акцент на статус и клубный формат.</p>
+        <ul class="points">
+          <li>Ощущение приватного делового клуба и пульта управления</li>
+          <li>Горизонтальная шапка + строка статуса резидента</li>
+          <li>Выразительная карта здоровья бизнеса на тёмном фоне</li>
+        </ul>
+        <a class="btn btn-2" href="variant-2-club.html">Открыть Вариант 2</a>
+      </article>
+
+      <article class="card">
+        <div class="preview preview-3">
+          <div class="pv-row">
+            <span class="pv-dot" style="background:#1D4ED8"></span>
+            <span class="pv-bar"></span>
+          </div>
+          <div class="pv-cols" style="grid-template-columns:1fr 2fr 1fr;">
+            <div class="pv-box"></div>
+            <div class="pv-box"></div>
+            <div class="pv-box"></div>
+          </div>
+        </div>
+        <h2>Вариант 3. Единое окно и мобильный хаб</h2>
+        <p>Инновационный хаб с командной строкой «Что решить сейчас?», правой колонкой QR-пропуска и предпросмотром мобильного приложения.</p>
+        <ul class="points">
+          <li>Кнопка «Вид приложения» прямо в шапке для показа на встрече</li>
+          <li>Быстрый вход в задачу через строку запроса</li>
+          <li>QR-пропуск и куратор всегда под рукой</li>
+        </ul>
+        <a class="btn btn-3" href="variant-3-hub.html">Открыть Вариант 3</a>
+      </article>
+    </div>
+
+    <div class="note">
+      <strong>Что попробовать в прототипе:</strong> в любом варианте откройте разделы «Трек цели» и «Бизнес-InBody» (радар и прогресс пересчитываются в реальном времени), запишитесь на слот в любом из 7 направлений, примите КП в разделе «Заявки» и переключитесь в режим <strong>«Руководитель / Панель управления»</strong>, чтобы оценить воронку апселлов по отделам.
+    </div>
+  </div>
+</body>
+</html>
