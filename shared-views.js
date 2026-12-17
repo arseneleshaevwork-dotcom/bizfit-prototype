@@ -8,6 +8,11 @@ window.createBizFitApp = function(config) {
   const state = {
     mode: "client", // "client" | "admin"
     page: "dashboard",
+    onboardingTab: "voice", // "voice" | "form"
+    voiceStep: 0,
+    voiceRecording: false,
+    onboardingCompany: "ООО «Вектор Логистика»",
+    onboardingInn: "7724418920",
     selectedDirectionId: null,
     toast: null,
     mobilePreview: false,
@@ -223,6 +228,111 @@ window.createBizFitApp = function(config) {
           </table>
         </div>
       </section>
+    `;
+  }
+
+  function renderOnboarding() {
+    const voiceDialog = [
+      { role: "assistant", text: "Добрый день. Введите или назовите ИНН компании — я подтяну базовые данные и задам 5 коротких вопросов, чтобы собрать карту здоровья бизнеса и ваш трек цели." },
+      { role: "user", text: "ИНН 7724418920, занимаемся грузоперевозками и логистикой, 28 человек. Хотим выйти на тендеры и навести порядок в финансах." },
+      { role: "assistant", text: "Данные по ООО «Вектор Логистика» загружены (выручка 142 млн ₽). Скажите, пробовали ли вы уже участвовать в торгах по 44-ФЗ или 223-ФЗ, и как сейчас ведёте управленческий учёт?" },
+      { role: "user", text: "В тендеры пока не заходили, не понимаем с чего начать. Учёт ведём в таблицах вручную, иногда бывают кассовые разрывы." },
+      { role: "assistant", text: "Понял. Профиль собран: главные точки роста — «Закупки и тендеры» (42/100), «IT и автоматизация» (48/100) и «Финансы» (58/100). Подобрал трек цели «Выйти на тендеры за 60 дней» и зарезервировал слоты к экспертам." }
+    ];
+    const shownCount = Math.min(voiceDialog.length, state.voiceStep + 2);
+
+    return `
+      <div class="bf-header-row">
+        <div>
+          <h1 class="bf-title">Входная группа БизФит</h1>
+          <p class="bf-subtitle">Первый шаг при входе в экосистему: ассистент анализирует бизнес голосом или через анкету и собирает персональный трек</p>
+        </div>
+        <div class="bf-actions">
+          <div class="bf-seg">
+            <button class="bf-seg-btn ${state.onboardingTab === "voice" ? "is-active" : ""}" data-onb-tab="voice">Голосовой ИИ-ассистент</button>
+            <button class="bf-seg-btn ${state.onboardingTab === "form" ? "is-active" : ""}" data-onb-tab="form">Анкета с ассистентом</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bf-main-split">
+        <section class="bf-panel">
+          ${state.onboardingTab === "voice" ? `
+            <div class="bf-panel-head">
+              <div>
+                <h2 class="bf-panel-title">Голосовое интервью (3–5 минут)</h2>
+                <p class="bf-panel-sub">ИИ-ассистент задаёт уточняющие вопросы, распознаёт слабые зоны и сам заполняет карточку компании</p>
+              </div>
+              <span class="bf-status-pill is-active">${state.voiceRecording ? "Идёт запись" : "Готов к диалогу"}</span>
+            </div>
+
+            <div class="bf-voice-bar">
+              <button class="bf-btn ${state.voiceRecording ? "bf-btn-secondary" : "bf-btn-primary"}" data-action="voice-next">
+                ${state.voiceRecording ? "Остановить запись" : (shownCount >= voiceDialog.length ? "Интервью завершено" : "Ответить голосом (следующий шаг)")}
+              </button>
+              <span class="bf-muted" style="font-size:12.5px;">Шаг ${Math.min(shownCount, voiceDialog.length)} из ${voiceDialog.length}</span>
+            </div>
+
+            <div class="bf-chat-log" style="max-height:340px;">
+              ${voiceDialog.slice(0, shownCount).map(m => `
+                <div class="bf-msg is-${m.role}">
+                  <div class="bf-msg-author">${m.role === "assistant" ? "ИИ-интервьюер БизФит" : "Предприниматель (голос)"}</div>
+                  <div class="bf-msg-body">${m.text}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : `
+            <div class="bf-panel-head">
+              <div>
+                <h2 class="bf-panel-title">Интерактивное анкетирование</h2>
+                <p class="bf-panel-sub">Быстрый ввод ИНН и выбор ключевых параметров компании</p>
+              </div>
+            </div>
+            <div class="bf-stack">
+              <div>
+                <div class="bf-box-label">ИНН компании (автозаполнение из ФНС)</div>
+                <input class="bf-input" style="width:100%;" value="${state.onboardingInn}" readonly>
+              </div>
+              <div>
+                <div class="bf-box-label">Название и масштаб</div>
+                <input class="bf-input" style="width:100%;" value="${state.onboardingCompany} · 28 сотрудников · 142 млн ₽/год" readonly>
+              </div>
+              <div>
+                <div class="bf-box-label">Главная цель входа в БизФит</div>
+                <div class="bf-diag-options">
+                  ${state.data.goalTracks.slice(0, 3).map(g => `
+                    <button class="bf-option-btn ${state.data.company.activeGoalId === g.id ? "is-selected" : ""}" data-select-goal="${g.id}">${g.title} (${g.horizon})</button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          `}
+        </section>
+
+        <section class="bf-panel bf-sticky-panel">
+          <div class="bf-panel-head">
+            <div>
+              <h2 class="bf-panel-title">Что соберёт система на выходе</h2>
+              <p class="bf-panel-sub">Автоматически после входного интервью</p>
+            </div>
+          </div>
+          <div class="bf-stack" style="margin-bottom:16px;">
+            <div class="bf-included-box">
+              <div class="bf-box-label">1. Единая карточка компании</div>
+              <div style="font-size:13px;">Реквизиты по ИНН, масштаб, выручка и риски — видны сразу всем 7 отделам.</div>
+            </div>
+            <div class="bf-included-box">
+              <div class="bf-box-label">2. Индекс БизФит и 3 красные зоны</div>
+              <div style="font-size:13px;">Оценка по 7 направлениям без ручного заполнения длинных анкет.</div>
+            </div>
+            <div class="bf-included-box">
+              <div class="bf-box-label">3. Персональный трек цели и слоты</div>
+              <div style="font-size:13px;">Пошаговый маршрут с нужными отделами и запись к куратору.</div>
+            </div>
+          </div>
+          <button class="bf-btn bf-btn-primary bf-btn-full" data-action="finish-onboarding">Завершить вход и открыть мой трек</button>
+        </section>
+      </div>
     `;
   }
 
@@ -724,6 +834,7 @@ window.createBizFitApp = function(config) {
   function renderContent() {
     if (state.mode === "admin") return renderAdminDashboard();
     switch (state.page) {
+      case "onboarding": return renderOnboarding();
       case "goal": return renderGoalTrack();
       case "diagnostic": return renderDiagnostic();
       case "directions": return renderDirections();
@@ -775,6 +886,33 @@ window.createBizFitApp = function(config) {
           dir.status = dir.score < 50 ? "critical" : dir.score < 70 ? "warning" : "good";
           render();
         }
+      });
+    });
+
+    root.querySelectorAll("[data-onb-tab]").forEach(el => {
+      el.addEventListener("click", () => {
+        state.onboardingTab = el.getAttribute("data-onb-tab");
+        render();
+      });
+    });
+
+    root.querySelectorAll("[data-action='voice-next']").forEach(el => {
+      el.addEventListener("click", () => {
+        if (state.voiceStep < 3) {
+          state.voiceStep += 1;
+          showToast("Ответ распознан, профиль бизнеса обновлён.");
+          render();
+        } else {
+          showToast("Голосовой анализ завершён — можно открывать трек цели.");
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-action='finish-onboarding']").forEach(el => {
+      el.addEventListener("click", () => {
+        showToast("Профиль компании и персональный трек цели собраны.");
+        state.page = "goal";
+        render();
       });
     });
 
